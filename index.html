@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stella Bella Juicery – Cold-Pressed. Real. Yours.</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lavender: #C4B5F4;
+    --lilac: #E8DEFF;
+    --deep: #2A1756;
+    --gold: #F4D06F;
+    --lemon: #FFF176;
+    --blush: #F9C5D1;
+    --cream: #FDFAF7;
+    --green: #B8E6B8;
+    --text: #1E0F3C;
+    --muted: #7B6A9B;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.2rem 2.5rem;
+    background: rgba(253,250,247,0.88);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(196,181,244,0.3);
+    transition: all .3s;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: var(--deep);
+    letter-spacing: .04em;
+  }
+  .logo span { color: var(--lavender); font-style: italic; }
+
+  .nav-links { display: flex; gap: 2rem; align-items: center; }
+  .nav-links a {
+    font-size: .85rem; font-weight: 500; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--muted); text-decoration: none;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--deep); }
+
+  .btn-nav {
+    background: var(--deep); color: var(--white);
+    padding: .55rem 1.4rem; border-radius: 50px;
+    font-size: .8rem; font-weight: 600; letter-spacing: .07em;
+    text-transform: uppercase; text-decoration: none;
+    transition: background .2s, transform .1s;
+    cursor: pointer; border: none;
+  }
+  .btn-nav:hover { background: var(--lavender); color: var(--deep); transform: scale(1.03); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    text-align: center;
+    padding: 7rem 2rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 20% 30%, rgba(196,181,244,.45) 0%, transparent 60%),
+      radial-gradient(ellipse 60% 50% at 80% 70%, rgba(244,208,111,.35) 0%, transparent 55%),
+      radial-gradient(ellipse 50% 40% at 60% 15%, rgba(249,197,209,.4) 0%, transparent 50%),
+      var(--cream);
+  }
+
+  .fruit-float {
+    position: absolute; font-size: 3.5rem; opacity: .18;
+    animation: floatFruit 8s ease-in-out infinite;
+    user-select: none; pointer-events: none;
+  }
+  .fruit-float:nth-child(1) { top: 12%; left: 8%; animation-delay: 0s; font-size: 4rem; }
+  .fruit-float:nth-child(2) { top: 20%; right: 10%; animation-delay: 1.5s; font-size: 3rem; }
+  .fruit-float:nth-child(3) { bottom: 25%; left: 6%; animation-delay: 3s; font-size: 3.5rem; }
+  .fruit-float:nth-child(4) { bottom: 15%; right: 8%; animation-delay: 2s; font-size: 4.5rem; }
+  .fruit-float:nth-child(5) { top: 55%; left: 14%; animation-delay: 4s; font-size: 2.8rem; }
+  .fruit-float:nth-child(6) { top: 40%; right: 5%; animation-delay: 1s; font-size: 3.2rem; }
+
+  @keyframes floatFruit {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-22px) rotate(8deg); }
+  }
+
+  .hero-badge {
+    display: inline-block;
+    background: rgba(196,181,244,.25);
+    border: 1px solid rgba(196,181,244,.5);
+    color: var(--deep); font-size: .75rem;
+    font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase; padding: .45rem 1.2rem;
+    border-radius: 50px; margin-bottom: 1.8rem;
+    animation: fadeUp .8s ease both;
+  }
+
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 10vw, 7.5rem);
+    font-weight: 300; line-height: 1;
+    color: var(--deep); position: relative; z-index: 1;
+    animation: fadeUp .9s .1s ease both;
+  }
+  .hero-title em {
+    font-style: italic; color: var(--lavender);
+    display: block; font-weight: 400;
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: clamp(1rem, 2.5vw, 1.2rem);
+    font-weight: 300; color: var(--muted); max-width: 520px;
+    line-height: 1.7; animation: fadeUp 1s .2s ease both;
+  }
+
+  .hero-pills {
+    display: flex; gap: .7rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 1.8rem; animation: fadeUp 1s .3s ease both;
+  }
+  .pill {
+    background: var(--white); border: 1.5px solid var(--lavender);
+    color: var(--deep); padding: .4rem 1.1rem;
+    border-radius: 50px; font-size: .78rem; font-weight: 500;
+  }
+
+  .hero-cta {
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 2.5rem; animation: fadeUp 1s .4s ease both;
+  }
+
+  .btn-primary {
+    background: var(--deep); color: var(--white);
+    padding: .9rem 2.2rem; border-radius: 50px;
+    font-size: .9rem; font-weight: 600; letter-spacing: .06em;
+    text-transform: uppercase; text-decoration: none; border: none;
+    cursor: pointer; transition: all .25s;
+    box-shadow: 0 6px 24px rgba(42,23,86,.25);
+  }
+  .btn-primary:hover { background: var(--lavender); color: var(--deep); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(196,181,244,.5); }
+
+  .btn-outline {
+    background: transparent; color: var(--deep);
+    border: 2px solid var(--deep); padding: .88rem 2.2rem;
+    border-radius: 50px; font-size: .9rem; font-weight: 500;
+    letter-spacing: .06em; text-transform: uppercase;
+    text-decoration: none; cursor: pointer; transition: all .25s;
+  }
+  .btn-outline:hover { background: var(--deep); color: var(--white); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    background: var(--deep); color: var(--gold);
+    padding: .9rem 0; overflow: hidden;
+    font-size: .8rem; font-weight: 600; letter-spacing: .15em;
+    text-transform: uppercase;
+  }
+  .marquee-track {
+    display: flex; white-space: nowrap;
+    animation: marquee 20s linear infinite;
+  }
+  .marquee-item { padding: 0 2rem; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 5rem 2rem; }
+
+  .section-label {
+    font-size: .72rem; font-weight: 600; letter-spacing: .18em;
+    text-transform: uppercase; color: var(--lavender); margin-bottom: .7rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 400; color: var(--deep); line-height: 1.2;
+  }
+  .section-title em { font-style: italic; color: var(--muted); }
+
+  /* ── MENU ── */
+  #menu { background: var(--lilac); }
+
+  .menu-header { text-align: center; margin-bottom: 3.5rem; }
+
+  .menu-tabs {
+    display: flex; justify-content: center; gap: .5rem;
+    margin-top: 1.5rem; flex-wrap: wrap;
+  }
+  .tab-btn {
+    padding: .5rem 1.5rem; border-radius: 50px;
+    font-size: .82rem; font-weight: 600; letter-spacing: .06em;
+    cursor: pointer; border: 2px solid var(--deep);
+    background: transparent; color: var(--deep);
+    transition: all .2s;
+  }
+  .tab-btn.active { background: var(--deep); color: var(--white); }
+  .tab-btn:hover { background: var(--deep); color: var(--white); }
+
+  .menu-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem; max-width: 1100px; margin: 0 auto;
+  }
+
+  .menu-panel { display: none; }
+  .menu-panel.active { display: block; }
+
+  .menu-card {
+    background: var(--white); border-radius: 20px;
+    padding: 1.8rem; position: relative; overflow: hidden;
+    box-shadow: 0 4px 20px rgba(42,23,86,.07);
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .menu-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(42,23,86,.14); }
+
+  .card-emoji { font-size: 2.8rem; margin-bottom: .8rem; display: block; }
+  .card-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 600; color: var(--deep);
+  }
+  .card-desc { font-size: .83rem; color: var(--muted); margin-top: .3rem; line-height: 1.5; }
+
+  .card-sizes {
+    display: flex; gap: .6rem; margin-top: 1.2rem; flex-wrap: wrap;
+  }
+  .size-badge {
+    background: var(--lilac); border-radius: 8px;
+    padding: .35rem .75rem; font-size: .78rem; font-weight: 600;
+    color: var(--deep); cursor: pointer; border: 1.5px solid transparent;
+    transition: all .2s;
+  }
+  .size-badge:hover, .size-badge.selected {
+    border-color: var(--deep); background: var(--deep); color: var(--white);
+  }
+
+  .card-accent {
+    position: absolute; top: 0; right: 0;
+    width: 80px; height: 80px; border-radius: 0 20px 0 100%;
+    opacity: .18;
+  }
+
+  /* ── ORDER SECTION ── */
+  #order {
+    background: var(--cream);
+    max-width: 100%;
+  }
+
+  .order-wrap {
+    max-width: 820px; margin: 0 auto;
+  }
+
+  .order-header { margin-bottom: 2.5rem; }
+
+  .form-group { margin-bottom: 1.5rem; }
+  .form-label {
+    display: block; font-size: .8rem; font-weight: 600;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--deep); margin-bottom: .6rem;
+  }
+
+  .fruit-grid {
+    display: flex; flex-wrap: wrap; gap: .6rem;
+  }
+  .fruit-chip {
+    background: var(--white); border: 2px solid rgba(196,181,244,.4);
+    border-radius: 50px; padding: .45rem 1.1rem;
+    font-size: .85rem; cursor: pointer; transition: all .2s;
+    display: flex; align-items: center; gap: .4rem;
+    color: var(--text);
+  }
+  .fruit-chip:hover { border-color: var(--lavender); }
+  .fruit-chip.chosen {
+    background: var(--deep); color: var(--white);
+    border-color: var(--deep);
+  }
+
+  .toggle-row {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .toggle-btn {
+    flex: 1; min-width: 120px;
+    background: var(--white); border: 2px solid rgba(196,181,244,.4);
+    border-radius: 14px; padding: 1rem;
+    text-align: center; cursor: pointer; transition: all .2s;
+    font-size: .85rem; font-weight: 500;
+  }
+  .toggle-btn .t-icon { font-size: 1.6rem; display: block; margin-bottom: .3rem; }
+  .toggle-btn.chosen {
+    border-color: var(--deep); background: var(--deep); color: var(--white);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%; padding: .8rem 1.1rem;
+    border: 2px solid rgba(196,181,244,.4); border-radius: 12px;
+    font-family: 'Jost', sans-serif; font-size: .95rem;
+    color: var(--text); background: var(--white);
+    outline: none; transition: border-color .2s;
+    appearance: none;
+  }
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--lavender);
+  }
+
+  .tip-options {
+    display: flex; gap: .6rem; flex-wrap: wrap;
+  }
+  .tip-btn {
+    background: var(--white); border: 2px solid rgba(196,181,244,.4);
+    border-radius: 10px; padding: .5rem 1.1rem;
+    font-size: .85rem; font-weight: 600; cursor: pointer;
+    transition: all .2s; color: var(--text);
+  }
+  .tip-btn.chosen { background: var(--gold); border-color: var(--gold); color: var(--deep); }
+
+  .order-summary {
+    background: var(--deep); color: var(--white);
+    border-radius: 20px; padding: 2rem;
+    margin-top: 2rem;
+  }
+  .summary-row {
+    display: flex; justify-content: space-between;
+    padding: .5rem 0; font-size: .9rem;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+  }
+  .summary-row:last-child { border-bottom: none; font-weight: 700; font-size: 1.05rem; }
+  .summary-label { color: rgba(255,255,255,.7); }
+
+  .pay-options {
+    display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem;
+  }
+  .pay-btn {
+    flex: 1; min-width: 110px; padding: .9rem;
+    border-radius: 12px; border: none; cursor: pointer;
+    font-weight: 600; font-size: .85rem; transition: all .2s;
+  }
+  .pay-apple { background: #000; color: #fff; }
+  .pay-cash { background: var(--green); color: var(--deep); }
+  .pay-deposit { background: var(--gold); color: var(--deep); }
+  .pay-square { background: #006AFF; color: #fff; }
+  .pay-btn:hover { opacity: .85; transform: scale(1.02); }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--deep); color: var(--white); }
+  .how-header { text-align: center; margin-bottom: 3rem; }
+  .how-header .section-title { color: var(--white); }
+
+  .steps {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 2rem; max-width: 900px; margin: 0 auto; text-align: center;
+  }
+  .step-icon { font-size: 2.5rem; margin-bottom: .8rem; display: block; }
+  .step-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300;
+    color: var(--lavender); line-height: 1; margin-bottom: .3rem;
+  }
+  .step-title { font-size: 1rem; font-weight: 600; margin-bottom: .4rem; }
+  .step-desc { font-size: .83rem; color: rgba(255,255,255,.6); line-height: 1.6; }
+
+  /* ── INFO BAND ── */
+  .info-band {
+    background: var(--gold); padding: 2rem;
+    text-align: center;
+  }
+  .info-band p {
+    font-size: .88rem; font-weight: 600; color: var(--deep);
+    max-width: 700px; margin: 0 auto; line-height: 1.7;
+  }
+  .info-band strong { font-weight: 700; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep); color: rgba(255,255,255,.55);
+    text-align: center; padding: 3rem 2rem;
+    font-size: .8rem; line-height: 2;
+  }
+  footer .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem; font-weight: 600;
+    color: var(--white); margin-bottom: .5rem;
+  }
+  footer .footer-logo span { color: var(--lavender); font-style: italic; }
+  footer a { color: var(--lavender); text-decoration: none; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; z-index: 200;
+    background: rgba(42,23,86,.7); backdrop-filter: blur(6px);
+    justify-content: center; align-items: center; padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--cream); border-radius: 24px;
+    padding: 2.5rem; max-width: 520px; width: 100%;
+    max-height: 90vh; overflow-y: auto;
+    animation: fadeUp .3s ease;
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem; color: var(--deep); margin-bottom: 1rem;
+  }
+  .modal-close {
+    position: absolute; top: 1rem; right: 1.5rem;
+    font-size: 1.5rem; cursor: pointer; color: var(--muted);
+    background: none; border: none;
+  }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+    background: var(--deep); color: var(--white);
+    padding: 1rem 1.6rem; border-radius: 14px;
+    font-size: .9rem; font-weight: 500;
+    box-shadow: 0 8px 30px rgba(0,0,0,.2);
+    transform: translateY(100px); opacity: 0;
+    transition: all .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.2rem; }
+    .nav-links { gap: .8rem; }
+    .nav-links a:not(:last-child) { display: none; }
+    section { padding: 3.5rem 1.2rem; }
+    .hero-title { font-size: 3.2rem; }
+  }
+
+  /* ── DELIVERY BADGE ── */
+  .delivery-badge {
+    display: inline-flex; align-items: center; gap: .5rem;
+    background: rgba(196,181,244,.2); border: 1.5px solid var(--lavender);
+    color: var(--deep); border-radius: 50px; padding: .5rem 1.1rem;
+    font-size: .8rem; font-weight: 600; margin-top: 1rem;
+  }
+
+  /* qty stepper */
+  .qty-stepper {
+    display: flex; align-items: center; gap: .8rem;
+  }
+  .qty-btn {
+    width: 36px; height: 36px; border-radius: 50%;
+    border: 2px solid var(--lavender); background: var(--white);
+    font-size: 1.2rem; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; color: var(--deep);
+    font-weight: 700; transition: all .2s;
+  }
+  .qty-btn:hover { background: var(--deep); color: var(--white); border-color: var(--deep); }
+  .qty-num { font-size: 1.1rem; font-weight: 700; min-width: 28px; text-align: center; }
+
+  /* Logo SB mark */
+  .sb-mark {
+    width: 38px; height: 38px; border-radius: 12px;
+    background: var(--deep); display: inline-flex; align-items: center;
+    justify-content: center; margin-right: .5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem; font-weight: 600; color: var(--lavender);
+    vertical-align: middle; font-style: italic;
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <span class="sb-mark">SB</span>
+    Stella <span>Bella</span>
+  </div>
+  <div class="nav-links">
+    <a href="#menu">Menu</a>
+    <a href="#how">How it Works</a>
+    <a href="#order" class="btn-nav">Order Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="fruit-float">🍍</div>
+  <div class="fruit-float">🍋</div>
+  <div class="fruit-float">🍓</div>
+  <div class="fruit-float">🍉</div>
+  <div class="fruit-float">🥭</div>
+  <div class="fruit-float">🍊</div>
+
+  <div class="hero-badge">✦ 100% Real Fruit · Cold-Pressed · Made Fresh</div>
+
+  <h1 class="hero-title">
+    Stella<br><em>Bella</em>
+  </h1>
+  <p style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--muted);margin-top:.2rem;font-style:italic;">Juicery</p>
+
+  <p class="hero-sub">
+    Hand-crafted juices & smoothies made from real, whole fruits.
+    Delivered fresh to your door — same day or pre-order for tomorrow.
+  </p>
+
+  <div class="hero-pills">
+    <div class="pill">🚚 Same-Day Delivery</div>
+    <div class="pill">🛍️ Pickup Available</div>
+    <div class="pill">🍃 No Preservatives</div>
+    <div class="pill">💳 Apple Pay · Cash</div>
+  </div>
+
+  <div class="hero-cta">
+    <a href="#order" class="btn-primary">Order Now</a>
+    <a href="#menu" class="btn-outline">See Menu</a>
+  </div>
+
+  <div class="delivery-badge">
+    🚚 Delivered by <strong>&nbsp;No Logistics</strong> &nbsp;·&nbsp; Fast &amp; Reliable
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="menu-header">
+    <div class="section-label">Our Menu</div>
+    <h2 class="section-title">Fresh <em>Every Pour</em></h2>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="switchTab('juices')">🥤 Juices</button>
+      <button class="tab-btn" onclick="switchTab('smoothies')">🥛 Smoothies</button>
+      <button class="tab-btn" onclick="switchTab('combos')">✨ Combo Packs</button>
+    </div>
+  </div>
+
+  <!-- Juices -->
+  <div class="menu-panel active" id="tab-juices">
+    <div class="menu-grid">
+      <div class="menu-card" style="--c:#FFF176" onclick="addToOrder('Tropical Sunrise', 10)">
+        <div class="card-accent" style="background:var(--gold)"></div>
+        <span class="card-emoji">🍍🥭</span>
+        <div class="card-name">Tropical Sunrise</div>
+        <div class="card-desc">Pineapple + Mango + hint of Ginger. Sweet, tropical, and alive.</div>
+        <div class="card-sizes">
+          <div class="size-badge">12oz · $8</div>
+          <div class="size-badge">16oz · $10</div>
+          <div class="size-badge">32oz · $17</div>
+        </div>
+      </div>
+      <div class="menu-card" onclick="addToOrder('Watermelon Wave', 9)">
+        <div class="card-accent" style="background:#F9C5D1"></div>
+        <span class="card-emoji">🍉🍋</span>
+        <div class="card-name">Watermelon Wave</div>
+        <div class="card-desc">Watermelon + Lemon + Mint. Hydrating, refreshing, summer in a bottle.</div>
+        <div class="card-sizes">
+          <div class="size-badge">12oz · $7</div>
+          <div class="size-badge">16oz · $9</div>
+          <div class="size-badge">32oz · $16</div>
+        </div>
+      </div>
+      <div class="menu-card" onclick="addToOrder('Citrus Bliss', 10)">
+        <div class="card-accent" style="background:#FFD580"></div>
+        <span class="card-emoji">🍊🍋🍍</span>
+        <div class="card-name">Citrus Bliss</div>
+        <div class="card-desc">Orange + Lemon + Pineapple. Bright, zesty, vitamin-packed.</div>
+        <div class="card-sizes">
+          <div class="size-badge">12oz · $8</div>
+          <div class="size-badge">16oz · $10</div>
+          <div class="size-badge">32oz · $17</div>
+        </div>
+      </div>
+      <div class="menu-card" onclick="addToOrder('Green Glow', 11)">
+        <div class="card-accent" style="background:#B8E6B8"></div>
+        <span class="card-emoji">🥝🍏🍋</span>
+        <div class="card-name">Green Glow</div>
+        <div class="card-desc">Apple + Cucumber + Kiwi + Lemon. Clean, crisp, detox-ready.</div>
+        <div class="card-sizes">
+          <div class="size-badge">12oz · $9</div>
+          <div class="size-badge">16oz · $11</div>
+          <div class="size-badge">32oz · $19</div>
+        </div>
+      </div>
+      <div class="menu-card" onclick="addToOrder('Berry Rush', 11)">
+        <div class="card-accent" style="background:#E8DEFF"></div>
+        <span class="card-emoji">🍓🫐🍇</span>
+        <div class="card-name">Berry Rush</div>
+        <div class="card-desc">Strawberry + Blueberry + Grape. Antioxidant-rich and bold.</div>
+        <div class="card-sizes">
+          <div class="size-badge">12oz · $9</div>
+          <div class="size-badge">16oz · $11</div>
+          <div class="size-badge">32oz · $19</div>
+        </div>
+      </div>
+      <div class="menu-card" onclick="addToOrder('Custom Blend', 12)">
+        <div class="card-accent" style="background:#C4B5F4"></div>
+        <span class="card-emoji">🎨</span>
+        <div class="card-name">Your Blend</div>
+        <div class="card-desc">You pick the fruits. We press it fresh. Completely custom for you.</div>
+        <div class="card-sizes">
+          <div class="size-badge">12oz · $10</div>
+          <div class="size-badge">16oz · $12</div>
+          <div class="size-badge">32oz · $21</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Smoothies -->
+  <div class="menu-panel" id="tab-smoothies">
+    <div class="menu-grid">
+      <div class="menu-card" onclick="addToOrder('Mango Dream', 12)">
+        <div class="card-accent" style="background:#FFD580"></div>
+        <span class="card-emoji">🥭🍌</span>
+        <div class="card-name">Mango Dream</div>
+        <div class="card-desc">Mango + Banana + Coconut Milk. Creamy, tropical perfection.</div>
+        <div class="card-sizes">
+          <div class="size-badge">16oz · $10</div>
+          <div class="size-badge">24oz · $12</div>
+          <div class="size-badge">32oz · $18</div>
+        </div>
+      </div>
+      <div class="menu-card" onclick="addToOrder('Strawberry Fields', 12)">
+        <div class="card-accent" style="background:#F9C5D1"></div>
+        <span class="card-emoji">🍓🍌</span>
+        <div class="card-name">Strawberry Fields</div>
+        <div class="card-desc">Strawberry + Banana + Almond Milk. Thick, smooth, and sweet.</div>
+        <div class="card-sizes">
+          <div class="size-badge">16oz · $10</div>
+          <div class="size-badge">24oz · $12</div>
+          <div class="size-badge">32oz · $18</div>
+        </div>
+      </div>
+      <div class="menu-card" onclick="addToOrder('Green Power', 13)">
+        <div class="card-accent" style="background:#B8E6B8"></div>
+        <span class="card-emoji">🥬🍌🥑</span>
+        <div class="card-name">Green Power</div>
+        <div class="card-desc">Spinach + Banana + Avocado + Almond Milk. Fuel your day right.</div>
+        <div class="card-sizes">
+          <div class="size-badge">16oz · $11</div>
+          <div class="size-badge">24oz · $13</div>
+          <div class="size-badge">32oz · $20</div>
+        </div>
+      </div>
+      <div class="menu-card" onclick="addToOrder('Pineapple Punch', 12)">
+        <div class="card-accent" style="background:#FFF176"></div>
+        <span class="card-emoji">🍍🥥</span>
+        <div class="card-name">Pineapple Punch</div>
+        <div class="card-desc">Pineapple + Coconut + Lime. Piña colada vibes, 100% clean.</div>
+        <div class="card-sizes">
+          <div class="size-badge">16oz · $10</div>
+          <div class="size-badge">24oz · $12</div>
+          <div class="size-badge">32oz · $18</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Combos -->
+  <div class="menu-panel" id="tab-combos">
+    <div class="menu-grid">
+      <div class="menu-card" onclick="addToOrder('Party Pack (6 juices)', 55)">
+        <div class="card-accent" style="background:#C4B5F4"></div>
+        <span class="card-emoji">🎉</span>
+        <div class="card-name">Party Pack</div>
+        <div class="card-desc">6 × 16oz fresh juices of your choice. Perfect for events & gatherings.</div>
+        <div class="card-sizes">
+          <div class="size-badge">6-pack · $55</div>
+          <div class="size-badge">12-pack · $99</div>
+        </div>
+      </div>
+      <div class="menu-card" onclick="addToOrder('Weekly Wellness Pack', 70)">
+        <div class="card-accent" style="background:#B8E6B8"></div>
+        <span class="card-emoji">🌿</span>
+        <div class="card-name">Weekly Wellness</div>
+        <div class="card-desc">7 × 16oz juices — one per day, all different. Stay fresh all week.</div>
+        <div class="card-sizes">
+          <div class="size-badge">7-day · $70</div>
+        </div>
+      </div>
+      <div class="menu-card" onclick="addToOrder('Duo Smoothie Pack', 22)">
+        <div class="card-accent" style="background:#F9C5D1"></div>
+        <span class="card-emoji">💕</span>
+        <div class="card-name">Duo Smoothie Pack</div>
+        <div class="card-desc">2 × 24oz smoothies — you pick the flavors. Great for two.</div>
+        <div class="card-sizes">
+          <div class="size-badge">2-pack · $22</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="how-header">
+    <div class="section-label" style="color:var(--lavender)">How It Works</div>
+    <h2 class="section-title">Simple. Fresh. <em style="color:var(--lavender)">Yours.</em></h2>
+  </div>
+  <div class="steps">
+    <div>
+      <span class="step-icon">📱</span>
+      <div class="step-num">01</div>
+      <div class="step-title">Place Your Order</div>
+      <div class="step-desc">Pick your fruits, size, and delivery or pickup below. Easy as that.</div>
+    </div>
+    <div>
+      <span class="step-icon">🍊</span>
+      <div class="step-num">02</div>
+      <div class="step-title">We Press Fresh</div>
+      <div class="step-desc">Your juice is made to order using whole, real fruit. No concentrate. No shortcuts.</div>
+    </div>
+    <div>
+      <span class="step-icon">🚚</span>
+      <div class="step-num">03</div>
+      <div class="step-title">We Deliver</div>
+      <div class="step-desc">No Logistics delivers your order fast, same day or next day depending on when you order.</div>
+    </div>
+    <div>
+      <span class="step-icon">✨</span>
+      <div class="step-num">04</div>
+      <div class="step-title">You Enjoy</div>
+      <div class="step-desc">Pure. Cold. Delicious. Drink within 48 hours for best taste.</div>
+    </div>
+  </div>
+</section>
+
+<!-- INFO BAND -->
+<div class="info-band">
+  <p>
+    ⏰ <strong>Today's orders:</strong> place by 6 PM for same-day delivery &nbsp;·&nbsp;
+    📅 <strong>Future orders:</strong> must be placed <strong>24 hours in advance</strong> &nbsp;·&nbsp;
+    🚀 Delivered by <strong>No Logistics</strong>
+  </p>
+</div>
+
+<!-- ORDER SECTION -->
+<section id="order">
+  <div class="order-wrap">
+    <div class="order-header">
+      <div class="section-label">Book Your Order</div>
+      <h2 class="section-title">Customize <em>Your Pour</em></h2>
+      <p style="color:var(--muted);margin-top:.7rem;font-size:.92rem;">Click items on the menu above to add them, or build your custom order here.</p>
+    </div>
+
+    <!-- Step 1: Drink type -->
+    <div class="form-group">
+      <label class="form-label">What are you ordering?</label>
+      <div class="toggle-row">
+        <div class="toggle-btn chosen" id="type-juice" onclick="selectType('juice')">
+          <span class="t-icon">🥤</span>Fresh Juice
+        </div>
+        <div class="toggle-btn" id="type-smoothie" onclick="selectType('smoothie')">
+          <span class="t-icon">🥛</span>Smoothie
+        </div>
+        <div class="toggle-btn" id="type-both" onclick="selectType('both')">
+          <span class="t-icon">✨</span>Both / Combo
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 2: Fruits -->
+    <div class="form-group">
+      <label class="form-label">Pick your fruits <span style="font-weight:300;text-transform:none;letter-spacing:0">(choose as many as you want)</span></label>
+      <div class="fruit-grid" id="fruitGrid">
+        <div class="fruit-chip" onclick="toggleFruit(this)">🍍 Pineapple</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🍉 Watermelon</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🍊 Orange</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🍋 Lemon</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🍓 Strawberry</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🥭 Mango</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🍇 Grape</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🍎 Apple</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🍌 Banana</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🫐 Blueberry</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🥝 Kiwi</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🥥 Coconut</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🍑 Peach</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🌿 Ginger</div>
+        <div class="fruit-chip" onclick="toggleFruit(this)">🌱 Mint</div>
+      </div>
+    </div>
+
+    <!-- Step 3: Size -->
+    <div class="form-group">
+      <label class="form-label">Size</label>
+      <select class="form-select" id="sizeSelect" onchange="updateSummary()">
+        <option value="12oz-8">12oz — $8</option>
+        <option value="16oz-10" selected>16oz — $10</option>
+        <option value="24oz-13">24oz — $13</option>
+        <option value="32oz-17">32oz — $17</option>
+      </select>
+    </div>
+
+    <!-- Step 4: Qty -->
+    <div class="form-group">
+      <label class="form-label">Quantity</label>
+      <div class="qty-stepper">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-num" id="qtyNum">1</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+    </div>
+
+    <!-- Step 5: Delivery / Pickup -->
+    <div class="form-group">
+      <label class="form-label">How do you want it?</label>
+      <div class="toggle-row">
+        <div class="toggle-btn chosen" id="del-delivery" onclick="selectDelivery('delivery')">
+          <span class="t-icon">🚚</span>Delivery<br><small style="font-weight:300;font-size:.7rem">via No Logistics</small>
+        </div>
+        <div class="toggle-btn" id="del-pickup" onclick="selectDelivery('pickup')">
+          <span class="t-icon">🏠</span>Pickup
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 6: When -->
+    <div class="form-group">
+      <label class="form-label">When do you want it?</label>
+      <div class="toggle-row">
+        <div class="toggle-btn chosen" id="when-today" onclick="selectWhen('today')">
+          <span class="t-icon">⚡</span>Today<br><small style="font-weight:300;font-size:.7rem">Order by 6 PM</small>
+        </div>
+        <div class="toggle-btn" id="when-future" onclick="selectWhen('future')">
+          <span class="t-icon">📅</span>Future Date<br><small style="font-weight:300;font-size:.7rem">24hrs in advance</small>
+        </div>
+      </div>
+    </div>
+
+    <!-- Address (if delivery) -->
+    <div class="form-group" id="addressGroup">
+      <label class="form-label">Delivery Address</label>
+      <input type="text" class="form-input" id="addressInput" placeholder="Street address, city, zip">
+    </div>
+
+    <!-- Date (if future) -->
+    <div class="form-group" style="display:none" id="dateGroup">
+      <label class="form-label">Preferred Date</label>
+      <input type="date" class="form-input" id="dateInput">
+    </div>
+
+    <!-- Contact -->
+    <div class="form-group">
+      <label class="form-label">Your Name & Phone</label>
+      <input type="text" class="form-input" placeholder="Name" style="margin-bottom:.6rem" id="nameInput">
+      <input type="tel" class="form-input" placeholder="Phone number (for delivery updates)" id="phoneInput">
+    </div>
+
+    <!-- Notes -->
+    <div class="form-group">
+      <label class="form-label">Special notes <span style="font-weight:300;text-transform:none;letter-spacing:0">(optional)</span></label>
+      <textarea class="form-textarea" rows="2" placeholder="Allergy notes, sweetness level, gate code, etc." id="notesInput"></textarea>
+    </div>
+
+    <!-- Occasion -->
+    <div class="form-group">
+      <label class="form-label">Is this for a special occasion?</label>
+      <select class="form-select" id="occasionSelect">
+        <option value="">Just for me 🙂</option>
+        <option value="party">Party / Event 🎉</option>
+        <option value="gift">Gift for someone 🎁</option>
+        <option value="weekly">Weekly order 🌿</option>
+        <option value="other">Other</option>
+      </select>
+    </div>
+
+    <!-- Tip -->
+    <div class="form-group">
+      <label class="form-label">Add a tip 💛</label>
+      <div class="tip-options">
+        <button class="tip-btn" onclick="selectTip(this, 0)">No tip</button>
+        <button class="tip-btn chosen" onclick="selectTip(this, 1)">$1</button>
+        <button class="tip-btn" onclick="selectTip(this, 2)">$2</button>
+        <button class="tip-btn" onclick="selectTip(this, 3)">$3</button>
+        <button class="tip-btn" onclick="selectTip(this, 5)">$5</button>
+      </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="order-summary" id="orderSummary">
+      <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;margin-bottom:1rem;color:var(--lavender)">Order Summary</div>
+      <div class="summary-row">
+        <span class="summary-label" id="sumItem">1× 16oz Juice</span>
+        <span id="sumItemPrice">$10.00</span>
+      </div>
+      <div class="summary-row" id="sumDeliveryRow">
+        <span class="summary-label">Delivery (No Logistics)</span>
+        <span>Varies</span>
+      </div>
+      <div class="summary-row">
+        <span class="summary-label">Tip</span>
+        <span id="sumTip">$1.00</span>
+      </div>
+      <div class="summary-row">
+        <span>Total (excl. delivery)</span>
+        <span id="sumTotal">$11.00</span>
+      </div>
+
+      <div style="margin-top:1.2rem;font-size:.78rem;color:rgba(255,255,255,.5);margin-bottom:.8rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600">Pay with</div>
+      <div class="pay-options">
+        <button class="pay-btn pay-square" onclick="placeOrder('Square')">🟦 Pay with Square</button>
+        <button class="pay-btn pay-cash" onclick="placeOrder('Cash on Delivery')">💵 Cash on Delivery</button>
+        <button class="pay-btn pay-deposit" onclick="placeOrder('Zelle')">💸 Zelle</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Stella <span>Bella</span> Juicery</div>
+  <p>Made with love 🍊 · 100% Real Fruit · No Preservatives</p>
+  <p style="margin-top:.3rem">Delivered by <strong style="color:var(--lavender)">No Logistics</strong></p>
+  <p style="margin-top:1rem;font-size:.72rem">
+    © 2025 Stella Bella Juicery · Built for Facebook &amp; Beyond ·
+    <a href="tel:+1">Call Us</a> · <a href="mailto:info@stellabellajuicery.com">info@stellabellajuicery.com</a>
+  </p>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Added to your order!</div>
+
+<script>
+  // ── MARQUEE ──
+  const items = ['🍍 Cold-Pressed Juice','🍉 Real Fruit Only','🍋 Same-Day Delivery','🥭 Custom Blends','🍓 No Preservatives','🚚 No Logistics Delivery','🥝 Fresh Every Pour','🎉 Party Packs Available'];
+  const t = document.getElementById('marquee');
+  const full = [...items, ...items].map(i => `<span class="marquee-item">${i}</span>`).join('');
+  t.innerHTML = full;
+
+  // ── TABS ──
+  function switchTab(id) {
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById('tab-' + id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  // ── FRUIT SELECT ──
+  function toggleFruit(el) { el.classList.toggle('chosen'); }
+
+  // ── TYPE ──
+  function selectType(t) {
+    ['juice','smoothie','both'].forEach(x => document.getElementById('type-'+x).classList.remove('chosen'));
+    document.getElementById('type-'+t).classList.add('chosen');
+  }
+
+  // ── DELIVERY ──
+  let deliveryMode = 'delivery';
+  function selectDelivery(m) {
+    deliveryMode = m;
+    ['delivery','pickup'].forEach(x => document.getElementById('del-'+x).classList.remove('chosen'));
+    document.getElementById('del-'+m).classList.add('chosen');
+    document.getElementById('addressGroup').style.display = m === 'delivery' ? 'block' : 'none';
+    document.getElementById('sumDeliveryRow').style.display = m === 'delivery' ? 'flex' : 'none';
+    updateSummary();
+  }
+
+  // ── WHEN ──
+  function selectWhen(w) {
+    ['today','future'].forEach(x => document.getElementById('when-'+x).classList.remove('chosen'));
+    document.getElementById('when-'+w).classList.add('chosen');
+    document.getElementById('dateGroup').style.display = w === 'future' ? 'block' : 'none';
+  }
+
+  // ── QTY ──
+  let qty = 1;
+  function changeQty(d) {
+    qty = Math.max(1, qty + d);
+    document.getElementById('qtyNum').textContent = qty;
+    updateSummary();
+  }
+
+  // ── TIP ──
+  let tipAmt = 1;
+  function selectTip(el, amt) {
+    document.querySelectorAll('.tip-btn').forEach(b => b.classList.remove('chosen'));
+    el.classList.add('chosen');
+    tipAmt = amt;
+    updateSummary();
+  }
+
+  // ── SUMMARY ──
+  function updateSummary() {
+    const sel = document.getElementById('sizeSelect').value;
+    const [size, price] = sel.split('-');
+    const basePrice = parseInt(price);
+    const total = basePrice * qty;
+    document.getElementById('sumItem').textContent = `${qty}× ${size} Juice/Smoothie`;
+    document.getElementById('sumItemPrice').textContent = `$${total.toFixed(2)}`;
+    document.getElementById('sumTip').textContent = `$${tipAmt.toFixed(2)}`;
+    document.getElementById('sumTotal').textContent = `$${(total + tipAmt).toFixed(2)}`;
+  }
+
+  // ── ADD TO ORDER (from menu click) ──
+  function addToOrder(name, price) {
+    document.getElementById('sizeSelect').value = '16oz-10';
+    showToast(`🛒 ${name} added!`);
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+    updateSummary();
+  }
+
+  // ── PLACE ORDER ──
+  function placeOrder(method) {
+    const name = document.getElementById('nameInput').value;
+    const phone = document.getElementById('phoneInput').value;
+    const fruits = [...document.querySelectorAll('.fruit-chip.chosen')].map(c => c.textContent.trim()).join(', ');
+    const addr = document.getElementById('addressInput').value;
+
+    if (!name || !phone) { showToast('⚠️ Please enter your name & phone!'); return; }
+    if (deliveryMode === 'delivery' && !addr) { showToast('⚠️ Please enter your delivery address!'); return; }
+
+    const sel = document.getElementById('sizeSelect').value;
+    const [size, price] = sel.split('-');
+
+    const msg = `Hi Stella Bella Juicery! 🍹\n\nName: ${name}\nPhone: ${phone}\nOrder: ${qty}× ${size}\nFruits: ${fruits || 'Your choice'}\nDelivery: ${deliveryMode} ${addr ? '- ' + addr : ''}\nPayment: ${method}\nTip: $${tipAmt}\nNotes: ${document.getElementById('notesInput').value || 'None'}\n\nTotal: ${document.getElementById('sumTotal').textContent}`;
+
+    const encoded = encodeURIComponent(msg);
+    if (method === 'Square') {
+      // Open Square payment link in new tab
+      window.open('https://square.link/u/YOURLINK', '_blank');
+      showToast('🟦 Redirecting to Square checkout...');
+    } else {
+      window.open(`sms:?&body=${encoded}`, '_blank');
+    }
+    showToast('🎉 Order sent! We\'ll confirm shortly.');
+  }
+
+  // ── TOAST ──
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3000);
+  }
+
+  updateSummary();
+
+  // Set min date for future orders
+  const today = new Date().toISOString().split('T')[0];
+  const tomorrow = new Date(Date.now() + 86400000).toISOString().split('T')[0];
+  const di = document.getElementById('dateInput');
+  if (di) { di.min = tomorrow; di.value = tomorrow; }
+</script>
+</body>
+</html>
